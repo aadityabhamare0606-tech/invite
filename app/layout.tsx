@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import GoogleAnalyticsPageViews from "@/components/GoogleAnalyticsPageViews";
 import StickyCallBar from "@/components/StickyCallBar";
 import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -184,6 +186,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN">
       <head>
+        <Script src="/analytics.js" strategy="beforeInteractive" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- App Router root layout loads fonts site-wide. */}
@@ -195,6 +198,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
         {children}
+        <GoogleAnalyticsPageViews />
         <StickyCallBar />
         <script
           type="application/ld+json"
