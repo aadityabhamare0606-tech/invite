@@ -92,6 +92,28 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     category: "Wedding",
   },
   {
+    id: "shubh-aarambh",
+    badge: "NEW",
+    badgeStyle: "new",
+    type: "Destination",
+    title: "Shubh Aarambh",
+    description:
+      "A palace-arch video opener, Ganesha blessing, pull-to-reveal date, photo gallery and flip-calendar celebrations.",
+    price: "₹1,299",
+    demoSrc: "/demos/shubh-aarambh/index.html",
+    previewImg: "/demos/shubh-aarambh/images/Shubh-Aarambh-Desktop.webp",
+    previewBg: "linear-gradient(145deg, #5c1824 0%, #a34a3c 52%, #e8c99a 100%)",
+    previewAccent: "#c89b5b",
+    tags: [
+      "Best for Sharing",
+      "Multi-event",
+      "Interactive",
+      "Premium Design",
+      "Destination Wedding",
+    ],
+    category: "Wedding",
+  },
+  {
     id: "demo-3",
     badge: "Best for Corporate Weddings",
     badgeStyle: "premium",

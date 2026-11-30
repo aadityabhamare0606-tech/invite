@@ -39,6 +39,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/demos/shubh-aarambh",
+        destination: "/demos/shubh-aarambh/index.html",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     const oneDay = "public, max-age=86400, stale-while-revalidate=604800";
     /* Demo documents are edited in place under a stable filename, so a browser
