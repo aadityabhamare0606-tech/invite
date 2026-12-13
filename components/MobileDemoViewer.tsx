@@ -28,18 +28,60 @@ const FRAME_H = PHONE_H + BEZEL * 2;
 interface Props {
   src: string;
   title: string;
+  /** Accepted for compatibility; the viewer now shows a loading icon instead. */
+  poster?: string;
   onClose: () => void;
+}
+
+function initialFit() {
+  if (typeof window === "undefined") return { scale: 1, fullscreen: false };
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  if (w < 520) return { scale: 1, fullscreen: true };
+  const s = Math.min((h - 88) / FRAME_H, (w - 130) / FRAME_W, 1);
+  return { scale: Math.max(0.35, Number(s.toFixed(3))), fullscreen: false };
+}
+
+const prefetched = new Set<string>();
+
+/** Warm the demo's HTML on hover / touch so it opens faster. */
+export function prefetchDemo(src: string) {
+  if (typeof document === "undefined" || prefetched.has(src)) return;
+  prefetched.add(src);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = src;
+  link.as = "document";
+  document.head.appendChild(link);
 }
 
 export default function MobileDemoViewer({ src, title, onClose }: Props) {
   const [mounted, setMounted] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [scale, setScale] = useState(1);
-  const [fullscreen, setFullscreen] = useState(false);
+  const [domReady, setDomReady] = useState(false);
+  const [minTime, setMinTime] = useState(false);
+  /* Sized from the window on the very first render, so the phone appears at
+     its final size instead of jumping from full size to fitted size. */
+  const [scale, setScale] = useState(() => initialFit().scale);
+  const [fullscreen, setFullscreen] = useState(() => initialFit().fullscreen);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => setMounted(true), []);
+
+  /* Show the loading icon for at least half a second. */
+  useEffect(() => {
+    const t = window.setTimeout(() => setMinTime(true), 500);
+    return () => window.clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (domReady && minTime) {
+      /* a tiny pause lets the demo paint its first frame before the reveal */
+      const t = window.setTimeout(() => setLoaded(true), 120);
+      return () => window.clearTimeout(t);
+    }
+  }, [domReady, minTime]);
 
   /* Lock page scroll while open. */
   useEffect(() => {
@@ -81,13 +123,60 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
     return () => window.removeEventListener("resize", measure);
   }, [measure]);
 
+  /* Hide the demo's own scrollbar (scrolling itself still works). The demo is
+     same-origin, so the rule is injected as soon as its document exists
+     rather than after it has fully loaded — no flash of a scrollbar. */
+  const hideScrollbar = useCallback(() => {
+    try {
+      const doc = frameRef.current?.contentDocument;
+      if (!doc || !doc.head || doc.getElementById("mdv-noscroll")) return;
+      const st = doc.createElement("style");
+      st.id = "mdv-noscroll";
+      st.textContent =
+        "html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}" +
+        "html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}";
+      doc.head.appendChild(st);
+    } catch {
+      /* cross-origin or not ready yet — ignore */
+    }
+  }, []);
+  useEffect(() => {
+    if (loaded) return;
+    const started = Date.now();
+    let interactiveAt = 0;
+    const id = window.setInterval(() => {
+      hideScrollbar();
+      /* Don't wait for every last image and video (the page's `load` event):
+         once the page structure is ready and has had a moment to paint, show it.
+         A hard cap of 3 s stops the icon from ever spinning forever. */
+      try {
+        const d = frameRef.current?.contentDocument;
+        /* the iframe starts as about:blank (already "complete") — skip that */
+        const rs = d && d.URL && d.URL !== "about:blank" ? d.readyState : undefined;
+        if (rs === "complete") setDomReady(true);
+        else if (rs === "interactive") {
+          if (!interactiveAt) interactiveAt = Date.now();
+          if (Date.now() - interactiveAt > 500) setDomReady(true);
+        }
+      } catch {
+        /* ignore */
+      }
+      if (Date.now() - started > 3000) setDomReady(true);
+    }, 30);
+    return () => window.clearInterval(id);
+  }, [loaded, hideScrollbar]);
+
   if (!mounted) return null;
 
   const iframe = (
     <iframe
+      ref={frameRef}
       src={src}
       title={`${title} — live mobile preview`}
-      onLoad={() => setLoaded(true)}
+      onLoad={() => {
+        hideScrollbar();
+        setDomReady(true);
+      }}
       allow="autoplay; fullscreen"
       sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
       style={{
@@ -96,31 +185,36 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
         border: 0,
         display: "block",
         background: "#fff",
-        opacity: loaded ? 1 : 0,
-        transition: "opacity .35s ease",
       }}
     />
   );
 
-  const spinner = !loaded && (
+  /* A short loading icon over a plain background (0.5 s minimum). The demo
+     loads underneath it, and is revealed once it is ready — never earlier. */
+  const spinner = (
     <div
       aria-hidden="true"
       style={{
         position: "absolute",
         inset: 0,
+        zIndex: 3,
         display: "grid",
         placeItems: "center",
         background: "#fff7fa",
+        opacity: loaded ? 0 : 1,
+        visibility: loaded ? "hidden" : "visible",
+        transition: "opacity .3s ease, visibility 0s linear .3s",
+        pointerEvents: "none",
       }}
     >
       <span
         style={{
-          width: 34,
-          height: 34,
+          width: 38,
+          height: 38,
           borderRadius: "50%",
           border: "3px solid #f3c6d8",
           borderTopColor: "#c2185b",
-          animation: "mdv-spin .8s linear infinite",
+          animation: "mdv-spin .7s linear infinite",
         }}
       />
     </div>
@@ -179,6 +273,7 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
     >
       <style>{`
         @keyframes mdv-spin{to{transform:rotate(360deg)}}
+        @keyframes mdv-bar{from{transform:scaleX(.04)}60%{transform:scaleX(.7)}to{transform:scaleX(.92)}}
         @keyframes mdv-fade{from{opacity:0}to{opacity:1}}
         @keyframes mdv-rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
         @media (prefers-reduced-motion: reduce){[data-mdv]{animation:none!important}}
@@ -191,9 +286,11 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
           {closeBtn}
         </div>
       ) : (
-        <div style={{ width: FRAME_W * scale, height: FRAME_H * scale, position: "relative" }}>
+        <div
+          data-mdv
+          style={{ width: FRAME_W * scale, height: FRAME_H * scale, position: "relative", animation: "mdv-rise .3s ease-out" }}
+        >
           <div
-            data-mdv
             style={{
               width: FRAME_W,
               height: FRAME_H,
@@ -208,7 +305,6 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
               background: "linear-gradient(160deg,#2c2c31 0%,#1a1a1d 35%,#3a3a40 60%,#1a1a1d 100%)",
               boxShadow:
                 "0 0 0 1.5px rgba(255,255,255,.12) inset, 0 40px 90px rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.4)",
-              animation: "mdv-rise .3s ease-out",
             }}
           >
             <div

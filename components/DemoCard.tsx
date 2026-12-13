@@ -1,7 +1,7 @@
 ﻿"use client";
 import { useState } from "react";
 import { PHONE_TEL } from "@/lib/contact";
-import MobileDemoViewer from "./MobileDemoViewer";
+import MobileDemoViewer, { prefetchDemo } from "./MobileDemoViewer";
 import type { DemoCardData } from "@/lib/demos";
 
 export type { DemoCardData } from "@/lib/demos";
@@ -32,6 +32,7 @@ export default function DemoCard({ card }: DemoCardProps) {
   const badges = card.badges ?? [card.badge];
   const demoUrl = card.demoSrc;
   const [viewing, setViewing] = useState(false);
+  const prefetch = () => prefetchDemo(demoUrl);
 
   /* Flat preview — shows the screenshot / previewImg directly, exactly as
      the design looks. The phone-in-frame approach was removed: a flat crop
@@ -108,8 +109,15 @@ export default function DemoCard({ card }: DemoCardProps) {
         href={demoUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          setViewing(true);
+        }}
+        onPointerEnter={prefetch}
+        onTouchStart={prefetch}
         className="relative block h-[250px] overflow-hidden sm:h-[270px]"
-        aria-label={`Open the ${card.title} demo in a new tab`}
+        aria-label={`Open the ${card.title} live design in mobile view`}
       >
         {previewContent}
       </a>
@@ -152,32 +160,22 @@ export default function DemoCard({ card }: DemoCardProps) {
           Call to personalise
         </a>
 
-        {/* Live design = full demo in a new tab; Live in mobile = phone screen on top of this page */}
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          <a
-            href={demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border py-2 text-[12px] font-semibold transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)", background: "#fff" }}
-          >
-            <svg className="h-3 w-3" fill="none" viewBox="0 0 16 16" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M6 3h7v7M13 3L5 11M11 13H3V5" /></svg>
-            Live design
-          </a>
-          <button
-            type="button"
-            onClick={() => setViewing(true)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border py-2 text-[12px] font-semibold transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)", background: "#fff" }}
-          >
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" strokeLinecap="round" /></svg>
-            Live in mobile
-          </button>
-        </div>
+        {/* Opens the design on a phone screen on top of this page */}
+        <button
+          type="button"
+          onClick={() => setViewing(true)}
+          onPointerEnter={prefetch}
+          onTouchStart={prefetch}
+          className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border py-2.5 text-[12.5px] font-semibold transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+          style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)", background: "#fff" }}
+        >
+          <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" strokeLinecap="round" /></svg>
+          Live design
+        </button>
       </div>
 
       {viewing && (
-        <MobileDemoViewer src={demoUrl} title={card.title} onClose={() => setViewing(false)} />
+        <MobileDemoViewer src={demoUrl} title={card.title} poster={card.previewImg} onClose={() => setViewing(false)} />
       )}
     </article>
   );

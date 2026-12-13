@@ -1420,7 +1420,7 @@
   background: #102b3b !important;
 }
 
-.relative:has(> .countdown-copy) > .absolute.inset-0.z-0 img[src$="60.png"] {
+.relative:has(> .countdown-copy) > .absolute.inset-0.z-0 img[src$="60.webp"] {
   display: block !important;
   width: 100%;
   height: 100%;

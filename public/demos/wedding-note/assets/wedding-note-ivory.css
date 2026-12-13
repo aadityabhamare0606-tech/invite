@@ -1351,5 +1351,5 @@ html body .env-outer .envelope .wax-seal { transition: opacity .35s ease, transf
 html body .env-outer .envelope.open .wax-seal { opacity: 0 !important; transform: translate(-50%, -50%) scale(.55) rotate(-12deg) !important; }
 
 /* hero: car sits a little lower, on the road */
-html body div:has(> div > img[src$="56.png"]) { top: 628px !important; }
-@media (min-width: 768px) { html body div:has(> div > img[src$="56.png"]) { top: 536px !important; } }
+html body div:has(> div > img[src$="56.webp"]) { top: 628px !important; }
+@media (min-width: 768px) { html body div:has(> div > img[src$="56.webp"]) { top: 536px !important; } }
