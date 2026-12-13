@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     title: "Proposal Pages — Say It Beautifully · OurMoment",
     description:
       "Surprise her with an interactive proposal page she'll screenshot and share forever. From ₹499.",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "OurMoment interactive proposal pages from ₹499" }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "OurMoment interactive proposal pages from ₹499" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Proposal Pages — Say It Beautifully · OurMoment",
     description: "An interactive proposal page she'll screenshot and keep forever. From ₹499.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
 };
 

@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, intentPages } from "@/lib/seo";
 
+import { guides } from "@/lib/guides";
+
+const LAST_MODIFIED = new Date("2026-12-13");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeImages = [
     "/assets/demos/demo-1.webp",
-    "/assets/demos/demo-16.webp",
     "/assets/demos/wedding-invite-7-501.webp",
     "/assets/demos/demo-15-mountain-502.webp",
   ].map((path) => `${SITE_URL}${path}`);
@@ -18,11 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/proposals`,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/save-the-date`,
       changeFrequency: "weekly",
       priority: 0.9,
     },
@@ -62,5 +60,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.slug === "wedding-invitation-website-india" ? 0.95 : 0.8,
   }));
 
-  return [...core, ...intent];
+  const guideEntries: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.8 },
+    ...guides.map((g) => ({
+      url: `${SITE_URL}/guides/${g.slug}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...core, ...intent, ...guideEntries].map((entry) => ({
+    lastModified: LAST_MODIFIED,
+    ...entry,
+  }));
 }

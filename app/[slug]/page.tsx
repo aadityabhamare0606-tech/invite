@@ -8,6 +8,7 @@ import FeaturedDesign from "@/components/FeaturedDesign";
 import PersonalizedAddress from "@/components/PersonalizedAddress";
 import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
 import { SITE_URL, intentPages, getIntentPage } from "@/lib/seo";
+import { OG_IMAGE } from "@/lib/site";
 import { demosForSlug } from "@/lib/demos";
 
 export function generateStaticParams() {
@@ -38,13 +39,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: "OurMoment",
       title: `${page.title} · OurMoment`,
       description: page.description,
-      images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: page.title }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: page.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${page.title} · OurMoment`,
       description: page.description,
-      images: ["/og-image.svg"],
+      images: [OG_IMAGE],
     },
   };
 }
@@ -52,16 +53,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 const TRUST = ["Free design preview", "2–3 working days · rush by request", "Hindi · Marathi · English"];
 
 function getAddressPreview(slug: string) {
-  if (slug.includes("save-the-date")) {
-    return {
-      occasion: "save the date",
-      example: "veena-weds-aarav.com",
-      title: "Give your date a first look they'll remember.",
-      description:
-        "Share your names, wedding date and countdown in one beautiful link—easy to send while everyone makes plans.",
-    };
-  }
-
   if (slug.includes("proposal") || slug.includes("marry-me")) {
     return {
       occasion: "proposal",
@@ -151,6 +142,8 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
       name: page.title,
       description: page.description,
       serviceType: page.eyebrow,
+      url: `${SITE_URL}/${slug}`,
+      image: `${SITE_URL}${OG_IMAGE}`,
       provider: {
         "@type": "Organization",
         name: "OurMoment",
@@ -232,7 +225,7 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
           <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
             <div>
               <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--primary)]">{page.eyebrow}</p>
-              <h1 className="max-w-3xl font-[var(--font-cormorant)] text-5xl font-medium leading-[0.98] sm:text-7xl">{page.title}</h1>
+              <h1 className="max-w-3xl font-[var(--font-cormorant)] text-4xl font-medium leading-[1.02] sm:text-6xl lg:text-7xl">{page.title}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">{page.intro}</p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -277,6 +270,21 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
           </ul>
         </div>
       </section>
+
+      {page.body && page.body.length > 0 && (
+        <section className="bg-white px-5 py-12 sm:px-8 sm:py-16">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="mb-5 font-[var(--font-cormorant)] text-3xl leading-tight sm:text-4xl">
+              About {page.title.replace(/ — .*$/, "")}
+            </h2>
+            <div className="space-y-4 text-base leading-8 text-[var(--text-secondary)]">
+              {page.body.map((para) => (
+                <p key={para.slice(0, 40)}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <PersonalizedAddress {...addressPreview} />
 
@@ -334,6 +342,31 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
           <Link href="/" className="mt-10 inline-flex text-sm font-semibold text-[var(--primary)]">
             See all invitation designs &#8594;
           </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--border)] px-5 py-12 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="font-[var(--font-cormorant)] text-3xl">More ways to invite</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {intentPages
+              .filter((p) => p.slug !== slug)
+              .map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/${p.slug}`}
+                    className="inline-block rounded-full border border-[var(--border)] bg-white px-3.5 py-2 text-[13px] text-[var(--text-mid)] hover:border-[var(--blush-mid)] hover:text-[var(--primary)]"
+                  >
+                    {p.title.replace(/ — .*$/, "")}
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link href="/guides" className="inline-block rounded-full border border-[var(--primary)] px-3.5 py-2 text-[13px] font-semibold text-[var(--primary)]">
+                Wedding invitation guides
+              </Link>
+            </li>
+          </ul>
         </div>
       </section>
 

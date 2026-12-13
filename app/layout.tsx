@@ -3,6 +3,7 @@ import Script from "next/script";
 import GoogleAnalyticsPageViews from "@/components/GoogleAnalyticsPageViews";
 import StickyCallBar from "@/components/StickyCallBar";
 import { SITE_URL } from "@/lib/seo";
+import { OG_IMAGE } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -20,11 +21,11 @@ export const metadata: Metadata = {
   publisher: "OurMoment",
   category: "wedding",
   title: {
-    default: "Wedding Invitation Websites in India | OurMoment",
+    default: "Wedding Invitation Website India | Digital Invite ₹1,299",
     template: "%s · OurMoment",
   },
   description:
-    "Animated wedding invitation websites — share with family in one link. Cinematic scroll effects, live countdown, multi-event cards and RSVP. Personalised for your wedding, all designs ₹1,299.",
+    "Wedding invitation website for Indian weddings: a digital e-invite with every function, venue map, photos and RSVP in one WhatsApp link. Free preview, from ₹1,299.",
   keywords: [
     "wedding invitation website India",
     "digital wedding invitation India",
@@ -33,7 +34,6 @@ export const metadata: Metadata = {
     "best wedding invitation website India",
     "wedding invite website India",
     "wedding invitation video India",
-    "save the date website India",
     "WhatsApp wedding invitation India",
     "shaadi invitation website",
     "wedding cards website India",
@@ -45,6 +45,14 @@ export const metadata: Metadata = {
     "Hindi wedding invitation website",
     "destination wedding invitation website",
     "proposal website India",
+    "wedding card online India",
+    "e invite wedding India",
+    "Gujarati wedding invitation website",
+    "Punjabi wedding invitation website",
+    "Tamil wedding invitation website",
+    "Telugu wedding invitation website",
+    "Bengali wedding invitation website",
+    "wedding website builder India",
   ],
   alternates: {
     canonical: "/",
@@ -68,12 +76,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "OurMoment",
-    title: "Wedding Invitation Websites in India | OurMoment",
+    title: "Wedding Invitation Website India | Digital Invite ₹1,299",
     description:
-      "India's most beautiful animated wedding invitation websites. Cinematic scroll effects, live countdown, multi-event cards and RSVP — share with family in one link.",
+      "Digital wedding invitation website for India — events, venue maps, photos and RSVP in one WhatsApp link. Free preview, from ₹1,299.",
     images: [
       {
-        url: "/og-image.svg",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "OurMoment — beautiful Indian wedding invitation websites",
@@ -82,10 +90,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wedding Invitation Websites in India | OurMoment",
+    title: "Wedding Invitation Website India | Digital Invite ₹1,299",
     description:
-      "Animated wedding invitation websites for Indian weddings. Share with everyone in one link. All designs ₹1,299.",
-    images: ["/og-image.svg"],
+      "Digital wedding invitation website for Indian weddings. Every function, map and RSVP in one link. All designs ₹1,299.",
+    images: [OG_IMAGE],
   },
   /* Icons come from the file conventions — app/favicon.ico, app/icon.svg and
      app/apple-icon.png each emit their own <link>, so there is nothing to
@@ -155,12 +163,12 @@ const organizationLd = {
   name: "OurMoment",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.svg`,
-  image: `${SITE_URL}/og-image.svg`,
+  image: `${SITE_URL}${OG_IMAGE}`,
   description:
-    "Personalised Indian wedding invitation websites, wedding invitation videos and save the date pages, delivered as a single shareable link.",
+    "Personalised Indian wedding invitation websites and wedding invitation videos, delivered as a single shareable link.",
   telephone: "+917385893966",
   areaServed: { "@type": "Country", name: "India" },
-  availableLanguage: ["English", "Hindi", "Marathi"],
+  availableLanguage: ["English", "Hindi", "Marathi", "Gujarati", "Punjabi", "Tamil", "Telugu", "Bengali"],
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -177,6 +185,8 @@ const websiteLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "OurMoment",
+  alternateName: ["OurMoment Wedding Invitations", "our-moments.in", "OurMoment Wedding Invitation Website"],
+  description: "Wedding invitation websites for India: digital e-invites with events, maps, photos and RSVP.",
   url: SITE_URL,
   inLanguage: "en-IN",
   publisher: { "@id": `${SITE_URL}/#organization` },

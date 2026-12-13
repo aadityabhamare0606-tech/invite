@@ -19,7 +19,7 @@ export type DemoBadgeStyle =
   | "new"
   | "latest";
 
-export type DemoCategory = "Wedding" | "Save the Date" | "Proposal" | "Memories";
+export type DemoCategory = "Wedding" | "Proposal" | "Memories";
 
 export type DemoCardData = {
   id: string;
@@ -33,6 +33,7 @@ export type DemoCardData = {
   priceUnit?: string;
   demoSrc: string;
   previewImg?: string;
+  previewObjectPosition?: string;
   previewBg?: string;
   previewAccent?: string;
   hidePrice?: boolean;
@@ -77,14 +78,17 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badgeStyle: "bestseller",
     type: "Premium",
     title: "The Wedding Note",
-    description: "Wax-seal envelope opener, 3D flip event cards, photo carousel, digit-flip countdown.",
+    description: "A wax-seal envelope opener, scratch-to-reveal date, story timeline, illustrated route map and soft background music.",
     price: "₹1,299",
     demoSrc: "/demos/wedding-note/index.html",
-    previewImg: "/assets/demos/trial.webp?v=opened-20261026",
-    previewBg: "linear-gradient(145deg, #6b3a4a 0%, #8eafbe 50%, #c99eae 100%)",
-    previewAccent: "#8eafbe",
+    previewImg: "/assets/demos/trial-card.webp",
+    previewBg: "linear-gradient(145deg, #7a2a35 0%, #d98a8f 48%, #f6dcc8 100%)",
+    previewAccent: "#c9a24d",
     tags: [
       "Best for Mobile",
+      "Best for Sharing",
+      "Interactive",
+      "Live Countdown",
       "Corporate Gifting",
       "Multi-event",
       "Premium Design",
@@ -101,9 +105,32 @@ export const WEDDING_DEMOS: DemoCardData[] = [
       "A palace-arch video opener, Ganesha blessing, pull-to-reveal date, photo gallery and flip-calendar celebrations.",
     price: "₹1,299",
     demoSrc: "/demos/shubh-aarambh/index.html",
-    previewImg: "/demos/shubh-aarambh/images/Shubh-Aarambh-Desktop.webp",
+    previewImg: "/assets/demos/shubh-aarambh-card.webp",
     previewBg: "linear-gradient(145deg, #5c1824 0%, #a34a3c 52%, #e8c99a 100%)",
     previewAccent: "#c89b5b",
+    tags: [
+      "Best for Sharing",
+      "Multi-event",
+      "Interactive",
+      "Premium Design",
+      "Destination Wedding",
+    ],
+    category: "Wedding",
+  },
+  {
+    id: "shubh-patrika",
+    badge: "NEW",
+    badgeStyle: "new",
+    type: "Premium",
+    title: "Shubh Patrika",
+    description:
+      "A floral temple-door reveal, scratch-to-reveal date, six couple photos, five Udaipur celebrations, and a location map.",
+    price: "₹1,299",
+    demoSrc: "/demos/shubh-patrika/index.html",
+    previewImg: "/assets/demos/shubh-patrika-card.webp",
+    previewObjectPosition: "center",
+    previewBg: "linear-gradient(145deg, #0c091b 0%, #2b1b3a 52%, #355f58 100%)",
+    previewAccent: "#e6c97c",
     tags: [
       "Best for Sharing",
       "Multi-event",
@@ -143,7 +170,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     description: "Ganesh-seal opening, a moonlit scroll journey, five celebrations.",
     price: "₹1,199",
     demoSrc: "/demos/moonlit-palace/index.html",
-    previewImg: "/assets/demos/wedding-invite-7-501.webp?v=opened-20261026",
+    previewImg: "/assets/demos/wedding-invite-7-card.webp",
     previewBg: "linear-gradient(145deg, #0c091b 0%, #2b1b3a 52%, #355f58 100%)",
     previewAccent: "#e6c97c",
     tags: [
@@ -164,32 +191,10 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     description: "Floating lanterns, animated name reveal, live countdown.",
     price: "₹1,199",
     demoSrc: "/demos/lantern-dreams/index.html",
-    previewImg: "/assets/demos/demo-1.webp?v=opened-20261026",
+    previewImg: "/assets/demos/demo-1-card.webp",
     previewBg: "linear-gradient(145deg, #072e32 0%, #0a4e52 50%, #0e6e72 100%)",
     previewAccent: "#0a4e52",
     tags: ["Corporate Gifting", "Best for Mobile Sharing", "Multi-event", "Live Countdown"],
-    category: "Wedding",
-  },
-  {
-    /* The id used to be "demo-8" even though the card points at the demo-16
-       build — demo-16 replaced demo-8. Any lookup by id therefore missed it
-       and the card silently vanished from the intent pages. */
-    id: "demo-16",
-    badge: "One of a Kind",
-    badgeStyle: "ookind",
-    type: "Illustrated",
-    title: "Rajwada Royale: Emerald Edition",
-    description: "An illustrated Marathi wedding invitation with a wax-seal opening and a cinematic emerald-and-gold celebration.",
-    price: "₹1,199",
-    demoSrc: "/demos/demo-16/index.html",
-    previewImg: "/assets/demos/demo-16.webp?v=opened-20261026",
-    previewBg: "linear-gradient(145deg, #0F0720 0%, #1e0a4e 50%, #2D1B69 100%)",
-    previewAccent: "#1e0a4e",
-    tags: [
-      "Multi-event",
-      "Illustrated",
-      "Premium Design",
-    ],
     category: "Wedding",
   },
   {
@@ -225,7 +230,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
       "A Ganesha blessing, a cinematic invitation opening, a scratch-to-reveal date and six wedding celebrations.",
     price: "₹1,299",
     demoSrc: "/demos/divine-wedding/index.html",
-    previewImg: "/demos/divine-wedding/assets/Dreamy_Ganesha.jpg",
+    previewImg: "/assets/demos/divine-wedding-card.webp",
     previewBg: "linear-gradient(145deg, #7a2a35 0%, #c9a55d 52%, #fbe9e0 100%)",
     previewAccent: "#c9a55d",
     tags: [
@@ -236,53 +241,6 @@ export const WEDDING_DEMOS: DemoCardData[] = [
       "Interactive",
     ],
     category: "Wedding",
-  },
-];
-
-export const SAVE_THE_DATE_DEMOS: DemoCardData[] = [
-  {
-    id: "save-the-date-1",
-    badge: "Petal Bloom",
-    badgeStyle: "popular",
-    type: "Save the Date",
-    title: "Petal Ring Reveal",
-    description: "A ring of rose petals blooms open to reveal the date as you scroll — no tapping needed.",
-    price: "₹599",
-    priceUnit: "/ save the date",
-    demoSrc: "/demos/save-the-date-1/index.html",
-    previewImg: "/assets/demos/save-the-date-1.webp?v=opened-20261026",
-    previewBg: "linear-gradient(145deg, #4b2e1a 0%, #7A1021 50%, #355f58 100%)",
-    previewAccent: "#7A1021",
-    tags: [
-      "Best for Mobile",
-      "Best for Sharing",
-      "Scroll Experience",
-      "Unique Experience",
-      "Live Countdown",
-    ],
-    category: "Save the Date",
-  },
-  {
-    id: "save-the-date-mountain",
-    badge: "NEW",
-    badgeStyle: "new",
-    type: "Save the Date",
-    title: "Mountain Sunrise",
-    description: "Midnight to sunrise. Three events, three skies.",
-    price: "₹599",
-    priceUnit: "/ save the date",
-    demoSrc: "/demos/save-the-date-mountain/index.html",
-    previewImg: "/assets/demos/save-the-date-mountain.webp?v=opened-20261026",
-    previewBg: "linear-gradient(145deg, #0a0f1e 0%, #4a2060 45%, #f07030 100%)",
-    previewAccent: "#f5c060",
-    tags: [
-      "Best for Mobile",
-      "Best for Sharing",
-      "Scroll Experience",
-      "Live Countdown",
-      "Destination Wedding",
-    ],
-    category: "Save the Date",
   },
 ];
 
@@ -435,30 +393,30 @@ export const MEMORY_DEMOS: {
   weddingMemories: [
     {
       id: "memories-wedding-memories",
-      badge: "Guestbook",
+      badge: "Guest Album",
       badgeStyle: "popular",
       type: "Wedding Memories",
-      title: "The Wedding Guestbook",
-      description: "Real celebration photos, heartfelt wishes and voice notes from every function.",
+      title: "The Wedding Guest Album",
+      description: "A beautiful photo album every guest can add to — browse by celebration, upload from phone or laptop.",
       price: "₹1,299",
       priceUnit: "/ experience",
       demoSrc: "/demos/memories-wedding-memories/index.html",
-      previewImg: "/assets/demos/memories-wedding-memories.webp?v=wedding-reel-20261027",
-      tags: ["Photos & Voice Notes", "By Celebration"],
+      previewImg: "/assets/demos/memories-wedding-memories.webp?v=guest-album-20261212b",
+      tags: ["Guest Uploads", "Admin Folders"],
       category: "Memories",
     },
     {
       id: "memories-wedding-memories-3",
-      badge: "35mm",
+      badge: "New",
       badgeStyle: "premium",
       type: "Wedding Memories",
-      title: "The Wedding Film Roll",
-      description: "A cinematic contact sheet that turns candid moments into a keepsake reel.",
+      title: "Wedding Stories",
+      description: "Relive the wedding as stories — tap a celebration, send a heart, add your own photos.",
       price: "₹1,299",
       priceUnit: "/ experience",
       demoSrc: "/demos/memories-wedding-memories-3/index.html",
-      previewImg: "/assets/demos/memories-wedding-memories-3.webp?v=film-roll-20261027",
-      tags: ["Film Aesthetic", "Tap to Open"],
+      previewImg: "/assets/demos/memories-wedding-memories-3.webp?v=stories-20261212b",
+      tags: ["Story Mode", "Guest Uploads"],
       category: "Memories",
     },
   ],
@@ -498,7 +456,6 @@ export const MEMORY_DEMOS: {
 
 export const ALL_FILTERABLE_DEMOS: DemoCardData[] = [
   ...WEDDING_DEMOS,
-  ...SAVE_THE_DATE_DEMOS,
   ...PROPOSAL_DEMOS,
 ];
 
@@ -523,7 +480,7 @@ const byId = new Map(
   ALL_FILTERABLE_DEMOS.map((d) => [d.id, d]),
 );
 
-const CITY_FEATURED_DEMO_IDS = ["demo-1", "demo-16", "wedding-invite-7"] as const;
+const CITY_FEATURED_DEMO_IDS = ["demo-1", "wedding-invite-7"] as const;
 const CITY_FEATURED_DEMO_ID_SET: ReadonlySet<string> = new Set(CITY_FEATURED_DEMO_IDS);
 
 function pick(...ids: string[]): DemoCardData[] {
@@ -544,17 +501,14 @@ export function demosForSlug(slug: string): DemoCardData[] {
   if (s.includes("proposal") || s.includes("marry-me")) {
     return pick("proposal-1", "proposal-3", "proposal-4");
   }
-  if (s.includes("save-the-date")) {
-    return pick("save-the-date-1", "save-the-date-mountain");
-  }
   if (s.includes("destination")) {
-    return pick("demo-15-mountain", "wedding-invite-7", "save-the-date-mountain");
+    return pick("demo-15-mountain", "wedding-invite-7");
   }
   if (s.includes("marathi")) {
-    return pick("demo-3", "demo-16", "demo-1");
+    return pick("demo-3", "demo-1");
   }
   if (s.includes("hindi")) {
-    return pick("demo-1", "demo-3", "demo-16");
+    return pick("demo-1", "demo-3");
   }
   if (s.includes("whatsapp")) {
     return pick("demo-trial", "wedding-invite-7", "demo-15-mountain");
@@ -563,13 +517,13 @@ export function demosForSlug(slug: string): DemoCardData[] {
     return pick("wedding-invite-7", "demo-1", "demo-trial");
   }
   if (s.includes("mehendi") || s.includes("engagement") || s.includes("reception")) {
-    return pick("demo-16", "wedding-invite-7", "demo-3");
+    return pick("wedding-invite-7", "demo-3");
   }
   if (s.includes("cost")) {
     return pick("demo-1", "demo-trial", "wedding-invite-7");
   }
   if (s.includes("video")) {
-    return pick("demo-15-mountain", "demo-16", "demo-trial");
+    return pick("demo-15-mountain", "demo-trial");
   }
   if (s.includes("pune") || s.includes("mumbai") || s.includes("delhi") || s.includes("bangalore")) {
     return [
@@ -577,5 +531,5 @@ export function demosForSlug(slug: string): DemoCardData[] {
       ...WEDDING_DEMOS.filter((demo) => !CITY_FEATURED_DEMO_ID_SET.has(demo.id)),
     ];
   }
-  return pick("demo-1", "wedding-invite-7", "demo-16");
+  return pick("demo-1", "wedding-invite-7");
 }

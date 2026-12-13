@@ -14,6 +14,8 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://our-moments.in";
 
+import { bodyBySlug, extraIntentPages } from "./seo-extra";
+
 export type IntentFaq = { q: string; a: string };
 
 export type IntentPage = {
@@ -29,9 +31,13 @@ export type IntentPage = {
   faqs: IntentFaq[];
   related: string[];
   keywords: string[];
+  /** Long-form copy (2+ paragraphs) shown under the hero. */
+  body?: string[];
+  /** Used to group links in the footer / hub sections. */
+  group?: "city" | "community" | "format";
 };
 
-export const intentPages: IntentPage[] = [
+const basePages: IntentPage[] = [
   {
     slug: "wedding-invitation-website-india",
     title: "Wedding Invitation Website India",
@@ -273,50 +279,10 @@ export const intentPages: IntentPage[] = [
     ],
   },
   {
-    slug: "save-the-date-website-india",
-    title: "Save The Date Website India",
-    description:
-      "Share your wedding date early with a personalised save the date website in India — your story, date, countdown and a simple mobile-friendly link.",
-    eyebrow: "Save the date websites",
-    price: "₹599",
-    intro:
-      "Give family and friends a beautiful first look at the date that matters, months before the wedding.",
-    points: [
-      "Your names, wedding date and a live countdown",
-      "A simple mobile page guests can open instantly",
-      "Perfect for sharing months before the wedding",
-    ],
-    faqs: [
-      {
-        q: "When should we send a save the date?",
-        a: "For weddings with outstation guests, send it six to twelve months ahead. For local weddings, three to six months works well.",
-      },
-      {
-        q: "What is the difference between save the date and the invitation?",
-        a: "A save the date announces the date early so guests can plan. The full invitation later carries events, venue, timings and RSVP.",
-      },
-      {
-        q: "Can guests RSVP on the save the date?",
-        a: "Yes. A simple RSVP can be included so you can estimate the guest list early.",
-      },
-    ],
-    related: [
-      "wedding-invitation-website-india",
-      "destination-wedding-invitation-website",
-      "wedding-invitation-video-india",
-    ],
-    keywords: [
-      "save the date website India",
-      "save the date card digital",
-      "wedding date announcement India",
-      "save the date invitation online",
-    ],
-  },
-  {
     slug: "wedding-invitation-cost-india",
     title: "Wedding Invitation Cost India",
     description:
-      "See clear pricing for a digital wedding invitation website, save-the-date page and invitation video in India.",
+      "See clear pricing for a digital wedding invitation website and invitation video in India.",
     eyebrow: "Simple, transparent pricing",
     price: "From ₹399",
     intro:
@@ -324,7 +290,6 @@ export const intentPages: IntentPage[] = [
     points: [
       "Wedding invitation website: ₹1,299",
       "Wedding invitation video: from ₹399",
-      "Save the date website: ₹599",
     ],
     faqs: [
       {
@@ -343,7 +308,6 @@ export const intentPages: IntentPage[] = [
     related: [
       "wedding-invitation-website-india",
       "wedding-invitation-video-india",
-      "save-the-date-website-india",
     ],
     keywords: [
       "wedding invitation cost India",
@@ -502,7 +466,6 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       "wedding-invitation-website-india",
-      "save-the-date-website-india",
       "wedding-website-with-rsvp-india",
     ],
     keywords: [
@@ -564,7 +527,7 @@ export const intentPages: IntentPage[] = [
     points: [
       "Ring ceremony, roka and engagement details on one page",
       "Your proposal story and photos, animated on scroll",
-      "The wedding save the date can follow on the same link",
+      "The full wedding invitation can follow on the same link",
     ],
     faqs: [
       {
@@ -582,7 +545,6 @@ export const intentPages: IntentPage[] = [
     ],
     related: [
       "proposal-website-india",
-      "save-the-date-website-india",
       "wedding-invitation-website-india",
     ],
     keywords: [
@@ -872,6 +834,15 @@ export const intentPages: IntentPage[] = [
       "digital wedding invitation Bangalore",
     ],
   },
+];
+
+export const intentPages: IntentPage[] = [
+  ...basePages.map((p) => ({
+    ...p,
+    body: p.body ?? bodyBySlug[p.slug],
+    group: p.group ?? (/-(mumbai|pune|delhi|bangalore)$/.test(p.slug) ? ("city" as const) : undefined),
+  })),
+  ...extraIntentPages,
 ];
 
 export const intentPageMap: Record<string, IntentPage> = Object.fromEntries(

@@ -4,7 +4,6 @@ import Link from "next/link";
 import DemoCard from "./DemoCard";
 import {
   WEDDING_DEMOS,
-  SAVE_THE_DATE_DEMOS,
   PROPOSAL_DEMOS,
 } from "@/lib/demos";
 
@@ -15,7 +14,6 @@ const HOMEPAGE_INVITATION_DEMOS = [
   ...OTHER_HOMEPAGE_WEDDING_DEMOS.slice(0, 1),
   ...(DIVINE_WEDDING_DEMO ? [DIVINE_WEDDING_DEMO] : []),
   ...OTHER_HOMEPAGE_WEDDING_DEMOS.slice(1),
-  ...SAVE_THE_DATE_DEMOS,
 ];
 const COUPLE_COUNT = 234;
 
@@ -72,7 +70,7 @@ export default function WeddingCollection() {
               </p>
               <h1 className="font-[var(--font-cormorant)] text-[clamp(1.75rem,3.4vw,2.35rem)] font-medium leading-[1.1] tracking-[-.01em]"
                 style={{ color: "var(--text-primary)" }}>
-                A beautiful wedding invitation website for your Indian wedding.
+                Wedding invitation website for Indian weddings — digital invites from ₹1,299.
               </h1>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className="inline-flex max-w-full items-center gap-3 rounded-xl border bg-white/90 px-3.5 py-2.5 transition-colors sm:px-4"
@@ -136,7 +134,7 @@ export default function WeddingCollection() {
               </span>
             </div>
             <p className="reveal mb-6 -mt-5 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Six wedding invitation websites, plus two Save the Date designs to share your plans early.
+              Explore wedding invitation websites to share your plans early.
             </p>
             <div className={grid}>
               {HOMEPAGE_INVITATION_DEMOS.map((card, i) => (

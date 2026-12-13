@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "Wedding invitation websites are ₹1,299. Save the date pages are ₹599, proposal pages are ₹499, and Wedding Memories experiences are ₹1,299 each. Invitation videos are ₹399.",
+    a: "Wedding invitation websites are ₹1,299. Proposal pages are ₹499, and Wedding Memories experiences are ₹1,299 each. Invitation videos are ₹399.",
   },
   {
     q: "Can it cover a multi-day Indian wedding?",

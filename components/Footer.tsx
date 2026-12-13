@@ -8,6 +8,45 @@ const CITY_LINKS = [
   ["Bangalore", "/wedding-invitation-website-bangalore"],
 ] as const;
 
+/* Plain data (not imported from lib/seo) so the homepage bundle stays small. */
+const LANGUAGE_LINKS = [
+  ["Hindi", "/hindi-wedding-invitation-website"],
+  ["Marathi", "/marathi-wedding-invitation-website"],
+  ["Gujarati", "/gujarati-wedding-invitation-website"],
+  ["Punjabi", "/punjabi-wedding-invitation-website"],
+  ["Tamil", "/tamil-wedding-invitation-website"],
+  ["Telugu", "/telugu-wedding-invitation-website"],
+  ["Bengali", "/bengali-wedding-invitation-website"],
+  ["Kannada", "/kannada-wedding-invitation-website"],
+  ["Malayalam", "/malayalam-wedding-invitation-website"],
+  ["Sikh", "/sikh-wedding-invitation-website"],
+  ["Muslim (Nikah)", "/muslim-nikah-invitation-website"],
+  ["Christian", "/christian-wedding-invitation-website-india"],
+] as const;
+
+const MORE_CITY_LINKS = [
+  ["Hyderabad", "/hyderabad-wedding-invitation-website"],
+  ["Chennai", "/chennai-wedding-invitation-website"],
+  ["Kolkata", "/kolkata-wedding-invitation-website"],
+  ["Ahmedabad", "/ahmedabad-wedding-invitation-website"],
+  ["Jaipur", "/jaipur-wedding-invitation-website"],
+  ["Udaipur", "/udaipur-wedding-invitation-website"],
+  ["Lucknow", "/lucknow-wedding-invitation-website"],
+  ["Chandigarh", "/chandigarh-wedding-invitation-website"],
+  ["Indore", "/indore-wedding-invitation-website"],
+  ["Nagpur", "/nagpur-wedding-invitation-website"],
+] as const;
+
+const FORMAT_LINKS = [
+  ["Wedding card online", "/wedding-card-online-india"],
+  ["E-invite for wedding", "/e-invite-wedding-india"],
+  ["NRI wedding website", "/nri-wedding-invitation-website"],
+  ["Wedding website maker", "/wedding-website-builder-india"],
+  ["Engagement invitation", "/engagement-invitation-website-india"],
+  ["Reception invitation", "/reception-invitation-website-india"],
+  ["Invitation video", "/animated-wedding-invitation-video"],
+  ["Guides & wording", "/guides"],
+] as const;
 export default function Footer() {
   return (
     <footer id="footer" className="py-16"
@@ -28,7 +67,7 @@ export default function Footer() {
                   Our<span style={{ color: "var(--primary)" }}>Moment</span>
                 </span>
                 <span style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.36em", textTransform: "uppercase" as const, color: "var(--text-muted)", marginTop: 1 }}>
-                  Digital Invites
+                  Wedding Invitations
                 </span>
               </div>
             </div>
@@ -83,7 +122,6 @@ export default function Footer() {
               {([
                 ["💍", "Wedding Websites", "/wedding-invitation-website-india"],
                 ["🎬", "Wedding Videos", "/wedding-invitation-video-india"],
-                ["📱", "Save the Date", "/save-the-date-website-india"],
                 ["✨", "Wedding Invite Cost", "/wedding-invitation-cost-india"],
                 ["🌐", "Digital Invitations", "/digital-wedding-invitation-india"],
                 ["💬", "WhatsApp Invites", "/whatsapp-wedding-invitation"],
@@ -105,6 +143,47 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+
+        {/* ── Popular searches (internal links to every landing page) ── */}
+        <nav aria-label="Popular wedding invitation pages" className="mt-12 border-t pt-8" style={{ borderColor: "var(--border)" }}>
+          <h3 className="mb-4 text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: "var(--primary)" }}>
+            Wedding invitation websites by language &amp; community
+          </h3>
+          <ul className="flex flex-wrap gap-2 text-[13px]">
+            {LANGUAGE_LINKS.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="inline-block rounded-full border bg-white px-3.5 py-2 transition-colors hover:text-[var(--primary)]" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                  {label} wedding invitation
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mb-4 mt-8 text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: "var(--primary)" }}>
+            More cities
+          </h3>
+          <ul className="flex flex-wrap gap-2 text-[13px]">
+            {MORE_CITY_LINKS.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="inline-block rounded-full border bg-white px-3.5 py-2 transition-colors hover:text-[var(--primary)]" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mb-4 mt-8 text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: "var(--primary)" }}>
+            More ways to invite
+          </h3>
+          <ul className="flex flex-wrap gap-2 text-[13px]">
+            {FORMAT_LINKS.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="inline-block rounded-full border bg-white px-3.5 py-2 transition-colors hover:text-[var(--primary)]" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* ── Bottom bar ── */}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t pt-8 sm:flex-row"

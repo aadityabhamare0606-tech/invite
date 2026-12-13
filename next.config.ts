@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/save-the-date", destination: "/", permanent: true },
+      { source: "/save-the-date-website-india", destination: "/", permanent: true },
+      { source: "/demos/save-the-date-1/:path*", destination: "/", permanent: true },
       {
         source: "/demos/shubh-aarambh",
         destination: "/demos/shubh-aarambh/index.html",
@@ -67,6 +70,15 @@ const nextConfig: NextConfig = {
            same header key, the last one wins. */
         source: "/demos/:path*",
         headers: [{ key: "Cache-Control", value: revalidateDemo }],
+      },
+      {
+        /* Demo pages are product previews, not landing pages. Search Console
+           showed them being indexed (and competing with the real landing
+           pages), so keep the HTML out of results. Only .html is marked, so
+           images and audio stay available. Do NOT also block /demos in
+           robots.txt — Google must be able to crawl the page to see this. */
+        source: "/demos/:path*.html",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         /* Hand-edited demo source (html/css/js/map) intentionally has no rule

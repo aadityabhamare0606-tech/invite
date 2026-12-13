@@ -4,6 +4,7 @@ import { memo } from "react";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import WeddingCollection from "@/components/WeddingCollection";
+import HomeSeoCopy from "@/components/HomeSeoCopy";
 import { SITE_URL } from "@/lib/seo";
 
 const structuredData = [
@@ -48,24 +49,6 @@ const structuredData = [
           },
         },
       },
-      {
-        "@type": "ListItem",
-        position: 3,
-        item: {
-          "@type": "Product",
-          name: "Save the date website",
-          description:
-            "An animated save the date page with your names, wedding date and a live countdown, shareable as one link.",
-          brand: { "@type": "Brand", name: "OurMoment" },
-          offers: {
-            "@type": "Offer",
-            price: "599",
-            priceCurrency: "INR",
-            availability: "https://schema.org/InStock",
-            url: `${SITE_URL}/save-the-date-website-india`,
-          },
-        },
-      },
     ],
   },
   {
@@ -85,7 +68,7 @@ const structuredData = [
         name: "How much does a wedding invitation website cost in India?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Wedding invitation websites are Rs 1,299, save the date pages are Rs 599, proposal pages are Rs 499, Wedding Memories experiences are Rs 1,299 each, and wedding invitation videos start at Rs 399.",
+          text: "Wedding invitation websites are Rs 1,299, proposal pages are Rs 499, Wedding Memories experiences are Rs 1,299 each, and wedding invitation videos start at Rs 399.",
         },
       },
       {
@@ -135,9 +118,11 @@ export default function Home() {
       ))}
       <Navbar />
 
-      {/* Wedding invitations, Save the Date, and proposal designs. */}
+      {/* Wedding invitation and proposal designs. */}
       <WeddingCollection />
       <StableTrust />
+
+      <HomeSeoCopy />
 
       <StableFAQ />
 

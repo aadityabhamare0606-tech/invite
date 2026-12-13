@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://c.animaapp.com" crossorigin />
     <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@500;600;700&family=Manrope:wght@400;500;600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" /></noscript>
     <!-- hero artwork: palace panorama on desktop/landscape, tall portrait crop on phones + portrait tablets -->
     <link rel="preload" href="./assets/wedding_hero_palace.svg" as="image" type="image/svg+xml" media="(min-width: 769px) and (orientation: landscape), (min-width: 1025px)" fetchpriority="high" />
     <link rel="preload" href="./assets/31.svg" as="image" type="image/svg+xml" media="(max-width: 768px), (orientation: portrait) and (max-width: 1024px)" fetchpriority="high" />
@@ -2675,7 +2675,8 @@
         outline-offset: 3px;
       }
     </style>
-  </head>
+  <link rel="stylesheet" href="./assets/royale-pro.css?v=2a3ba75a" />
+</head>
   <body>
 
     <!-- Golden Pillars -->
@@ -3024,8 +3025,8 @@
           after(480,  function () { ent.classList.add('seal-gone'); });
           after(520,  function () { ent.classList.add('flap-open'); });
           after(1250, function () { ent.classList.add('card-out'); });
-          after(6650, finish);
-          after(7750, teardown);
+          after(3300, finish);
+          after(4400, teardown);
         }
 
         /* second tap, Enter/Space again, or Escape → straight to the site */
@@ -4384,5 +4385,6 @@
         window.addEventListener('load', function () { setTimeout(sync, 400); });
       })();
     </script>
-  </body>
+  <script src="./assets/royale-pro.js?v=9fb0e763" defer></script>
+</body>
 </html>

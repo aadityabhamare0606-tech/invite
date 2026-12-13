@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" role="img" aria-labelledby="title description">
+  <title id="title">Illustrated route to Rajwada Lawns</title>
+  <desc id="description">A decorative, not-to-scale map with a dotted route leading to a venue marker.</desc>
+  <defs>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#a8b8a7" stroke-opacity=".16" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f0df"/>
+      <stop offset="1" stop-color="#e4ecdc"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#425969" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="840" height="520" rx="30" fill="url(#land)"/>
+  <rect width="840" height="520" rx="30" fill="url(#grid)"/>
+  <path d="M-25 112C120 178 195 69 322 121s157 158 299 117 151-68 244-25" fill="none" stroke="#fffdf5" stroke-width="38" stroke-linecap="round"/>
+  <path d="M-25 112C120 178 195 69 322 121s157 158 299 117 151-68 244-25" fill="none" stroke="#d7d4c6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M117 544c70-114 21-179 97-251s187-31 228-104 62-126 147-196" fill="none" stroke="#fffdf5" stroke-width="29" stroke-linecap="round"/>
+  <path d="M117 544c70-114 21-179 97-251s187-31 228-104 62-126 147-196" fill="none" stroke="#d7d4c6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M-15 394c133-84 232-55 328-15s142 47 227 3 173-75 327-18" fill="none" stroke="#fffdf5" stroke-width="24" stroke-linecap="round"/>
+  <path d="M-15 394c133-84 232-55 328-15s142 47 227 3 173-75 327-18" fill="none" stroke="#d7d4c6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M170 353c55-43 110-53 164-37 47 14 67 52 116 47 53-6 79-49 133-76 37-19 76-25 113-13" fill="none" stroke="#fffdf5" stroke-width="13" stroke-linecap="round"/>
+  <path d="M170 353c55-43 110-53 164-37 47 14 67 52 116 47 53-6 79-49 133-76 37-19 76-25 113-13" fill="none" stroke="#c58b78" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 13"/>
+  <g fill="#c8d8c0" opacity=".8">
+    <circle cx="112" cy="260" r="33"/><circle cx="147" cy="247" r="25"/><circle cx="100" cy="304" r="19"/>
+    <circle cx="713" cy="372" r="37"/><circle cx="755" cy="357" r="24"/><circle cx="701" cy="416" r="20"/>
+    <circle cx="586" cy="93" r="24"/><circle cx="618" cy="83" r="17"/>
+  </g>
+  <g fill="#85998a" font-family="Georgia,serif" font-size="16" letter-spacing="2">
+    <text x="72" y="214">GARDENS</text>
+    <text x="667" y="454">PARKLAND</text>
+  </g>
+  <g transform="translate(646 273)" filter="url(#shadow)">
+    <circle r="35" fill="#fffdf5" fill-opacity=".92"/>
+    <path d="M0-21c-11 0-19 8-19 19 0 13 19 33 19 33S19 11 19-2C19-13 11-21 0-21Z" fill="#a96c78"/>
+    <circle cy="-2" r="6" fill="#fff9ee"/>
+  </g>
+  <g transform="translate(165 354)">
+    <circle r="11" fill="#fffdf5" stroke="#a96c78" stroke-width="4"/>
+  </g>
+  <g fill="#4a5960" font-family="Georgia,serif">
+    <text x="690" y="266" font-size="18" font-weight="700">THE VENUE</text>
+    <text x="690" y="291" font-size="15">Rajwada Lawns</text>
+    <text x="82" y="391" font-size="15">Your celebration</text>
+  </g>
+</svg>
