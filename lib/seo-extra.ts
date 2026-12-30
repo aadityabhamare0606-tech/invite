@@ -395,6 +395,10 @@ function cityPage(c: City): IntentPage {
     keywords: [`wedding invitation website ${c.city}`, `digital wedding invitation ${c.city}`, `online wedding card ${c.city}`, `wedding website ${c.city}`],
     body: cityBody(c.city, c.flavour, c.venues, c.langs),
     group: "city",
+    /* These pages share about 70% of their wording, which Google treats as
+       doorway pages. Remove this line for a city once it has real content:
+       weddings done there, its own photos, local wording. */
+    noindex: true,
   };
 }
 

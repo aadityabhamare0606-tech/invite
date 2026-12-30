@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const CITY_LINKS = [
   ["Mumbai", "/wedding-invitation-website-mumbai"],
@@ -22,19 +23,6 @@ const LANGUAGE_LINKS = [
   ["Sikh", "/sikh-wedding-invitation-website"],
   ["Muslim (Nikah)", "/muslim-nikah-invitation-website"],
   ["Christian", "/christian-wedding-invitation-website-india"],
-] as const;
-
-const MORE_CITY_LINKS = [
-  ["Hyderabad", "/hyderabad-wedding-invitation-website"],
-  ["Chennai", "/chennai-wedding-invitation-website"],
-  ["Kolkata", "/kolkata-wedding-invitation-website"],
-  ["Ahmedabad", "/ahmedabad-wedding-invitation-website"],
-  ["Jaipur", "/jaipur-wedding-invitation-website"],
-  ["Udaipur", "/udaipur-wedding-invitation-website"],
-  ["Lucknow", "/lucknow-wedding-invitation-website"],
-  ["Chandigarh", "/chandigarh-wedding-invitation-website"],
-  ["Indore", "/indore-wedding-invitation-website"],
-  ["Nagpur", "/nagpur-wedding-invitation-website"],
 ] as const;
 
 const FORMAT_LINKS = [
@@ -82,6 +70,9 @@ export default function Footer() {
               </svg>
               Call us: {PHONE_DISPLAY}
             </a>
+            <div className="mt-3">
+              <WhatsAppButton className="px-5 py-2.5 text-sm">WhatsApp us</WhatsAppButton>
+            </div>
           </div>
 
           {/* ── Quick links ── */}
@@ -160,18 +151,6 @@ export default function Footer() {
             ))}
           </ul>
           <h3 className="mb-4 mt-8 text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: "var(--primary)" }}>
-            More cities
-          </h3>
-          <ul className="flex flex-wrap gap-2 text-[13px]">
-            {MORE_CITY_LINKS.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className="inline-block rounded-full border bg-white px-3.5 py-2 transition-colors hover:text-[var(--primary)]" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mb-4 mt-8 text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: "var(--primary)" }}>
             More ways to invite
           </h3>
           <ul className="flex flex-wrap gap-2 text-[13px]">
@@ -189,7 +168,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t pt-8 sm:flex-row"
           style={{ borderColor: "var(--border)" }}>
           <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-            © {new Date().getFullYear()} OurMoment. All rights reserved.
+            <Link href="/copyright">© {new Date().getFullYear()} OurMoment. All rights reserved.</Link>
           </p>
           <div className="flex items-center gap-1.5 text-xs" style={{ color: "var(--text-muted)" }}>
             Made with <span className="animate-heart text-sm" style={{ color: "var(--primary)" }}>♥</span> for every love story

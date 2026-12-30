@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import { MEMORY_DEMOS } from "@/lib/demos";
 
 export const metadata: Metadata = {
-  title: "Wedding Moments — Guest Photos, Wishes & Voice Notes | OurMoment",
+  title: "Wedding Moments: Guest Photos, Wishes & Voice Notes",
   description:
     "Collect guest photos, heartfelt wishes and voice notes in one elegant digital keepsake designed to feel as personal as your celebration.",
   alternates: { canonical: "/memories" },
@@ -19,6 +19,7 @@ export default function MemoriesPage() {
       <Navbar />
 
       <PersonalizedAddress
+        asH1
         occasion="wedding memories"
         example="veena-aarav-moments.com"
         title="Give your wedding a keepsake worth revisiting."

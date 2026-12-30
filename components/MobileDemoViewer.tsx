@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 /**
  * Mobile-only live preview.
@@ -250,6 +251,14 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
     </button>
   );
 
+  /* Order button for the design being viewed, kept clear of the demo's own
+     controls. On large screens it stands beside the phone instead. */
+  const orderPill = loaded && (
+    <div style={{ position: "absolute", left: 12, bottom: "max(16px, env(safe-area-inset-bottom))", zIndex: 5, animation: "mdv-fade .3s ease-out" }}>
+      <WhatsAppButton design={title} occasion="wedding" className="px-4 py-3 text-[13px]">I want this design</WhatsAppButton>
+    </div>
+  );
+
   return createPortal(
     <div
       role="dialog"
@@ -283,6 +292,7 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
         <div data-mdv style={{ position: "absolute", inset: 0, background: "#fff", animation: "mdv-rise .28s ease-out" }}>
           {spinner}
           {iframe}
+          {orderPill}
           {closeBtn}
         </div>
       ) : (
@@ -319,6 +329,7 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
             >
               {spinner}
               {iframe}
+              <div className="lg:hidden">{orderPill}</div>
               {/* Dynamic island */}
               <div
                 aria-hidden="true"
@@ -379,6 +390,9 @@ export default function MobileDemoViewer({ src, title, onClose }: Props) {
               <path d="M3 3l10 10M13 3L3 13" />
             </svg>
           </button>
+          <div className="hidden lg:block" style={{ position: "absolute", left: "100%", bottom: 24, marginLeft: 20 }}>
+            <WhatsAppButton design={title} occasion="wedding" className="px-5 py-3.5 text-sm">I want this design</WhatsAppButton>
+          </div>
           <p
             style={{
               position: "absolute",

@@ -3,6 +3,8 @@ type PersonalizedAddressProps = {
   example: string;
   title: string;
   description: string;
+  /** Set on pages where this is the main heading. */
+  asH1?: boolean;
 };
 
 export default function PersonalizedAddress({
@@ -10,7 +12,9 @@ export default function PersonalizedAddress({
   example,
   title,
   description,
+  asH1 = false,
 }: PersonalizedAddressProps) {
+  const Heading = asH1 ? "h1" : "h2";
   return (
     <section
       className="px-4 pb-6 pt-5 sm:px-6 sm:pb-8 lg:px-8"
@@ -32,7 +36,7 @@ export default function PersonalizedAddress({
           >
             Your {occasion}, made personal
           </p>
-          <h2
+          <Heading
             className="max-w-2xl font-medium leading-[1.08]"
             style={{
               fontFamily: "var(--font-cormorant)",
@@ -41,7 +45,7 @@ export default function PersonalizedAddress({
             }}
           >
             {title}
-          </h2>
+          </Heading>
           <p
             className="mt-2 max-w-2xl text-[13px] leading-6 sm:text-sm"
             style={{ color: "var(--text-secondary)" }}

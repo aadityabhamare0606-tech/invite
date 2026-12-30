@@ -65,19 +65,22 @@ export default function WeddingCollection() {
           style={{ borderColor: "rgba(194,24,91,.18)", background: "linear-gradient(112deg,#fff8f5 0%,#fffafd 55%,#fff4f6 100%)", boxShadow: "0 14px 40px rgba(112,19,57,.07)" }}>
           <div className="wedding-day-banner-inner grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:gap-8">
             <div className="min-w-0">
-              <p className="mb-2 text-xs font-semibold" style={{ color: "var(--primary)" }}>
+              <p className="mb-2 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] backdrop-blur-sm bg-white/90" style={{ borderColor: "var(--border)", color: "var(--primary)" }}>
                 Your day, told your way
               </p>
-              <h1 className="font-[var(--font-cormorant)] text-[clamp(1.75rem,3.4vw,2.35rem)] font-medium leading-[1.1] tracking-[-.01em]"
+              <h1 className="font-[var(--font-cormorant)] font-light text-[clamp(1.5rem,3.8vw,2.25rem)] leading-[1.12] tracking-[-0.01em]"
                 style={{ color: "var(--text-primary)" }}>
-                Wedding invitation website for Indian weddings — digital invites from ₹1,299.
+                Wedding invitation website for your whole wedding, Mehendi to Reception. From ₹1,299.
               </h1>
+              <p className="mt-3 text-sm sm:text-base" style={{ color: "var(--text-mid)", lineHeight: 1.5 }}>
+                Digital invites for every function — Haldi to Reception, shared on WhatsApp.
+              </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <div className="inline-flex max-w-full items-center gap-3 rounded-xl border bg-white/90 px-3.5 py-2.5 transition-colors sm:px-4"
                   style={{ borderColor: "rgba(194,24,91,.16)", boxShadow: "0 5px 16px rgba(112,19,57,.055)" }}>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm text-white shadow-sm" style={{ background: "var(--gradient-rose)" }} aria-hidden="true">↗</span>
                   <span className="min-w-0">
-                    <span className="block text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>A personal link, ready to share</span>
+                    <span className="block text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Preview your invite link</span>
                     <span className="mt-0.5 block break-all font-[var(--font-sans)] text-base font-bold leading-snug sm:text-lg" style={{ color: "var(--primary-deep)" }}>aarav-weds-kanika.com</span>
                   </span>
                 </div>
@@ -125,7 +128,7 @@ export default function WeddingCollection() {
                 <p className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-medium leading-tight sm:text-xs"
                   style={{ borderColor: "var(--blush-mid)", background: "var(--primary-soft)", color: "var(--text-secondary)" }}>
                   <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--primary)" }} aria-hidden="true" />
-                  Personalised for you at no extra cost, and ready in just 2 days.
+                  Personalised for you at no extra cost.
                 </p>
               </div>
               <span className="hidden sm:block text-xs font-semibold px-3 py-1.5 rounded-full"
@@ -133,9 +136,6 @@ export default function WeddingCollection() {
                 {HOMEPAGE_INVITATION_DEMOS.length} designs
               </span>
             </div>
-            <p className="reveal mb-6 -mt-5 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-              Explore wedding invitation websites to share your plans early.
-            </p>
             <div className={grid}>
               {HOMEPAGE_INVITATION_DEMOS.map((card, i) => (
                 <div key={card.id} className="reveal" style={{ transitionDelay: `${(i % 3) * 0.08}s` }}>

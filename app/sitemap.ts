@@ -3,7 +3,10 @@ import { SITE_URL, intentPages } from "@/lib/seo";
 
 import { guides } from "@/lib/guides";
 
-const LAST_MODIFIED = new Date("2026-12-13");
+/* Real dates only. Google ignores lastmod on a site where every page claims
+   to have changed on the same day. Update a date when that page changes. */
+const INTENT_UPDATED = new Date("2026-12-13");
+const RELEASE = new Date("2026-12-30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homeImages = [
@@ -15,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
+      lastModified: RELEASE,
       changeFrequency: "weekly",
       priority: 1,
       images: homeImages,
@@ -23,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/proposals`,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/photo-booth`,
+      lastModified: RELEASE,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     /* The memories routes are marked index:true in their own metadata, so
        they have to be listed here too. */
@@ -44,6 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/memories/wedding-memories`,
+      lastModified: RELEASE,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -54,8 +65,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const intent: MetadataRoute.Sitemap = intentPages.map((page) => ({
+  const intent: MetadataRoute.Sitemap = intentPages.filter((page) => !page.noindex).map((page) => ({
     url: `${SITE_URL}/${page.slug}`,
+    lastModified: INTENT_UPDATED,
     changeFrequency: page.slug === "wedding-invitation-cost-india" ? "monthly" : "weekly",
     priority: page.slug === "wedding-invitation-website-india" ? 0.95 : 0.8,
   }));
@@ -70,8 +82,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...core, ...intent, ...guideEntries].map((entry) => ({
-    lastModified: LAST_MODIFIED,
-    ...entry,
-  }));
+  return [...core, ...intent, ...guideEntries];
 }

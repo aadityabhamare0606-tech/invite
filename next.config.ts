@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   /* Next.js blocks cross-origin requests to dev-only assets and endpoints by
      default. The dev server binds every interface and treats `localhost` as
      the canonical origin, so opening the site on 127.0.0.1 or on a phone over
@@ -153,7 +154,13 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:path*",
-        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          /* Other websites cannot show our pages or designs inside their own.
+             Our phone viewer still works: it is on the same site. */
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
       },
     ];
   },

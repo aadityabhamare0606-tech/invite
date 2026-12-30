@@ -21,11 +21,11 @@ export const metadata: Metadata = {
   publisher: "OurMoment",
   category: "wedding",
   title: {
-    default: "Wedding Invitation Website India | Digital Invite ₹1,299",
+    default: "OurMoment | Wedding Invitation Websites, India ₹1,299",
     template: "%s · OurMoment",
   },
   description:
-    "Wedding invitation website for Indian weddings: a digital e-invite with every function, venue map, photos and RSVP in one WhatsApp link. Free preview, from ₹1,299.",
+    "OurMoment makes wedding invitation websites for Indian weddings. Every function, venue map, photos and RSVP in one WhatsApp link. Free preview, ₹1,299.",
   keywords: [
     "wedding invitation website India",
     "digital wedding invitation India",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: "OurMoment",
-    title: "Wedding Invitation Website India | Digital Invite ₹1,299",
+    title: "OurMoment | Wedding Invitation Websites, India ₹1,299",
     description:
       "Digital wedding invitation website for India — events, venue maps, photos and RSVP in one WhatsApp link. Free preview, from ₹1,299.",
     images: [
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wedding Invitation Website India | Digital Invite ₹1,299",
+    title: "OurMoment | Wedding Invitation Websites, India ₹1,299",
     description:
       "Digital wedding invitation website for Indian weddings. Every function, map and RSVP in one link. All designs ₹1,299.",
     images: [OG_IMAGE],
@@ -185,11 +185,15 @@ const websiteLd = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "OurMoment",
-  alternateName: ["OurMoment Wedding Invitations", "our-moments.in", "OurMoment Wedding Invitation Website"],
+  alternateName: ["Our Moment", "Our Moments", "OurMoment Wedding Invitations", "our-moments.in", "OurMoment Wedding Invitation Website"],
   description: "Wedding invitation websites for India: digital e-invites with events, maps, photos and RSVP.",
   url: SITE_URL,
   inLanguage: "en-IN",
   publisher: { "@id": `${SITE_URL}/#organization` },
+  copyrightHolder: { "@id": `${SITE_URL}/#organization` },
+  copyrightYear: 2026,
+  copyrightNotice: "© 2026 OurMoment. All rights reserved.",
+  usageInfo: `${SITE_URL}/copyright`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -208,6 +212,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
         {children}
+        <Script src="/protect.js" strategy="lazyOnload" />
         <GoogleAnalyticsPageViews />
         <StickyCallBar />
         <script

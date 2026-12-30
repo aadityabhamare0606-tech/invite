@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script defer src="/analytics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ishani &amp; Rohan: Varmala, a wedding invitation</title>
+<meta name="description" content="Ishani and Rohan are getting married on Sunday, 5 December 2027 at Chameli Bagh, Pune. Part the flowers to open the invitation." />
+<meta name="theme-color" content="#dfe9cf" />
+<link rel="preload" as="image" href="assets/curtain.webp" fetchpriority="high" />
+<link rel="preload" as="font" type="font/woff2" href="assets/allura-latin-400-normal.woff2" crossorigin />
+<link rel="stylesheet" href="styles.css?v=c1f02f39" />
+<!-- Varmala, design OM-VARMALA. Copyright 2026 OurMoment (our-moments.in). All rights reserved. -->
+<meta name="copyright" content="OurMoment, our-moments.in" />
+<script async src="https://our-moments.in/protect.js"></script>
+</head>
+<body class="closed">
+<main class="stage" id="stage">
+
+  <section class="hero" id="hero" aria-label="Invitation">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-still" src="assets/curtain.webp" alt="" width="720" height="1280" />
+      <video id="openVideo" muted playsinline preload="auto" poster="assets/curtain.webp"><source src="assets/opening.mp4" type="video/mp4" /></video>
+      <video id="loopVideo" muted playsinline loop preload="auto"><source src="assets/breeze.mp4" type="video/mp4" /></video>
+    </div>
+    <button class="tag" id="openBtn" type="button">
+      <span class="tag-thread" aria-hidden="true"></span>
+      <span class="tag-body">
+        <span class="tag-for" id="tagFor">You are invited to the wedding of</span>
+        <span class="tag-names"><b data-bride>Ishani</b><i>&amp;</i><b data-groom>Rohan</b></span>
+        <span class="tag-cta">Part the flowers</span>
+      </span>
+    </button>
+    <div class="hero-copy" id="heroCopy">
+      <p class="deva" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+      <h1><span data-bride>Ishani</span><em>&amp;</em><span data-groom>Rohan</span></h1>
+      <p class="hero-line">are getting married,<br />and they want you there.</p>
+    </div>
+  </section>
+
+  <section class="families" id="families">
+    <canvas class="thread" data-garland="families" aria-hidden="true"></canvas>
+    <h2>Two families,<br />one thread</h2>
+    <div class="fam fam-a">
+      <h3 data-bride>Ishani</h3>
+      <p>Daughter of<br /><span id="bp">Kavita &amp; Anil Deshmukh</span></p>
+    </div>
+    <div class="fam fam-b">
+      <h3 data-groom>Rohan</h3>
+      <p>Son of<br /><span id="gp">Meenal &amp; Suresh Kulkarni</span></p>
+    </div>
+    <p class="fam-end">Our parents tied the first knot of this garland. Please come and help us finish it.</p>
+  </section>
+
+  <section class="date" id="date">
+    <h2>Thread the flowers<br />to see the date</h2>
+    <div class="date-words" id="dateWords" aria-live="polite">
+      <span class="dw" data-i="0"></span><span class="dw" data-i="1"></span><span class="dw" data-i="2"></span>
+    </div>
+    <div class="threader" id="threader">
+      <canvas id="threadCanvas" aria-hidden="true"></canvas>
+      <input id="needle" type="range" min="0" max="100" value="0" step="0.5" aria-label="Drag the needle to thread the flowers and reveal the wedding date" />
+    </div>
+    <p class="hint" id="threadHint">Drag the needle across</p>
+    <div class="after" id="afterDate" hidden>
+      <p class="count" id="count"></p>
+      <button class="btn btn-light" id="calBtn" type="button">Save it in my calendar</button>
+    </div>
+  </section>
+
+  <section class="days" id="days" aria-label="The celebrations">
+    <article class="day" style="--g:var(--mehendi);--ink:#17301c">
+      <div class="day-art"><img src="assets/mehendi.webp" alt="A brass bowl of fresh henna on a ring of leaves" loading="lazy" width="900" height="1200" /></div>
+      <div class="day-txt"><h2>Mehendi</h2><p class="when">Friday 3 December, 11 am</p><p class="where">The neem tree lawn</p><p class="note">Keep both hands free. Lunch will be fed to you.</p>
+        <p class="wear"><span style="--c:#2f6a35"></span><span style="--c:#c9d86a"></span><span style="--c:#f6c3cf"></span>Leaf green, lime or pink</p></div>
+    </article>
+    <article class="day" style="--g:var(--haldi);--ink:#3a2503">
+      <div class="day-art"><img src="assets/haldi.webp" alt="Fresh haldi in a brass bowl with kumkum, rice and marigolds" loading="lazy" width="900" height="1200" /></div>
+      <div class="day-txt"><h2>Haldi</h2><p class="when">Saturday 4 December, 9:30 am</p><p class="where">The mango courtyard</p><p class="note">Wear something you will not miss. It will turn yellow.</p>
+        <p class="wear"><span style="--c:#ffd24a"></span><span style="--c:#fff6da"></span><span style="--c:#f08a1c"></span>Yellow, ivory or orange</p></div>
+    </article>
+    <article class="day" style="--g:var(--sangeet);--ink:#370b18">
+      <div class="day-art"><img src="assets/sangeet.webp" alt="A wooden dholak and a string of ghungroo bells" loading="lazy" width="900" height="1200" /></div>
+      <div class="day-txt"><h2>Sangeet</h2><p class="when">Saturday 4 December, 7 pm</p><p class="where">The lantern hall</p><p class="note">Both sides have been practising in secret. Bring your loudest claps.</p>
+        <p class="wear"><span style="--c:#6d2438"></span><span style="--c:#d9b65a"></span><span style="--c:#f6d3d3"></span>Wine, gold or blush</p></div>
+    </article>
+    <article class="day" style="--g:var(--pheras);--ink:#fff1df">
+      <div class="day-art"><img src="assets/pheras.webp" alt="A kalash with mango leaves and coconut inside a jasmine garland, with three lit diyas" loading="lazy" width="900" height="1200" /></div>
+      <div class="day-txt"><h2>Varmala &amp; pheras</h2><p class="when">Sunday 5 December, 10:30 am</p><p class="where">The flower mandap</p><p class="note">The muhurat is at 11:42 am. Please be seated by eleven.</p>
+        <p class="wear"><span style="--c:#c8321f"></span><span style="--c:#fff6e6"></span><span style="--c:#d9b65a"></span>Traditional, in any colour you love</p></div>
+    </article>
+    <article class="day" style="--g:var(--reception);--ink:#f2f6e6">
+      <div class="day-art"><img src="assets/reception.webp" alt="Brass diyas glowing in the dark around a jasmine garland" loading="lazy" width="900" height="1200" /></div>
+      <div class="day-txt"><h2>Reception</h2><p class="when">Sunday 5 December, 7:30 pm</p><p class="where">The lamp garden</p><p class="note">Dinner, old songs and a very long goodbye.</p>
+        <p class="wear"><span style="--c:#17382c"></span><span style="--c:#1b2340"></span><span style="--c:#d9b65a"></span>Evening formal</p></div>
+    </article>
+  </section>
+
+  <section class="photos" id="photos">
+    <h2>How we got<br />to the flowers</h2>
+    <figure class="ph ph1"><canvas class="swag" data-garland="swag" aria-hidden="true"></canvas><img src="assets/photo-1.webp" alt="The couple holding each other in a eucalyptus grove" loading="lazy" width="900" height="1080" /><figcaption>A morning walk that was meant to take twenty minutes.</figcaption></figure>
+    <figure class="ph ph2"><canvas class="swag" data-garland="swag" aria-hidden="true"></canvas><img src="assets/photo-2.webp" alt="The couple standing on a forest path" loading="lazy" width="900" height="700" /><figcaption>The path where he finally asked.</figcaption></figure>
+    <figure class="ph ph3"><canvas class="swag" data-garland="swag" aria-hidden="true"></canvas><img src="assets/photo-3.webp" alt="The couple facing each other, holding hands" loading="lazy" width="900" height="700" /><figcaption>And the look she gave him before saying yes.</figcaption></figure>
+  </section>
+
+  <section class="way" id="way">
+    <canvas class="thread" data-garland="way" aria-hidden="true"></canvas>
+    <h2>Follow the flowers<br />to <span data-venue>Chameli Bagh</span></h2>
+    <ol class="route">
+      <li><h3>Pune Airport</h3><p>About 40 minutes by car. Tell us your flight and we will send one.</p></li>
+      <li><h3>Pune Junction</h3><p>About 25 minutes. Prepaid autos wait outside the main gate.</p></li>
+      <li><h3>Driving yourself</h3><p>Free parking for 150 cars, with valet from 9 am.</p></li>
+      <li><h3>Staying the night</h3><p>Rooms are held for family and friends until 10 November.</p></li>
+    </ol>
+    <a class="btn btn-dark" id="mapBtn" target="_blank" rel="noopener">Open in Google Maps</a>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <h2>Add your flower<br />to our garland</h2>
+    <div class="ring" id="ring">
+      <img src="assets/ring.webp" alt="" width="900" height="900" loading="lazy" />
+      <div class="ring-in"><span id="ringText">Every guest who replies adds one flower.</span></div>
+      <div id="ringFlowers" aria-hidden="true"></div>
+    </div>
+    <form id="form" novalidate>
+      <fieldset class="yn"><legend>Will you come?</legend>
+        <label><input type="radio" name="yn" value="yes" checked /><span>We will be there</span></label>
+        <label><input type="radio" name="yn" value="no" /><span>Sending love from afar</span></label>
+      </fieldset>
+      <label class="f" for="gname">Your name</label>
+      <input id="gname" name="gname" type="text" autocomplete="name" maxlength="60" />
+      <p class="err" id="err" role="alert"></p>
+      <div id="yesOnly">
+        <div class="step"><span id="cntL">How many of you?</span><div><button type="button" id="minus" aria-label="One fewer guest">−</button><output id="cnt" aria-labelledby="cntL">2</output><button type="button" id="plus" aria-label="One more guest">+</button></div></div>
+        <fieldset class="chips"><legend>Which days?</legend>
+          <label><input type="checkbox" value="Mehendi" checked /><span>Mehendi</span></label><label><input type="checkbox" value="Haldi" checked /><span>Haldi</span></label><label><input type="checkbox" value="Sangeet" checked /><span>Sangeet</span></label><label><input type="checkbox" value="Pheras" checked /><span>Pheras</span></label><label><input type="checkbox" value="Reception" checked /><span>Reception</span></label>
+        </fieldset>
+      </div>
+      <fieldset class="pick"><legend>Pick your flower</legend>
+        <label><input type="radio" name="fl" value="flower" checked /><img src="assets/s-flower.webp" alt="Mogra" /><span>Mogra</span></label>
+        <label><input type="radio" name="fl" value="mari" /><img src="assets/s-mari.webp" alt="Marigold" /><span>Marigold</span></label>
+        <label><input type="radio" name="fl" value="bud" /><img src="assets/s-bud.webp" alt="Mogra bud" /><span>Bud</span></label>
+      </fieldset>
+      <button class="btn btn-gold" type="submit">Add my flower</button>
+      <p class="small" id="demoNote"></p>
+    </form>
+  </section>
+
+  <section class="end" id="end">
+    <div class="end-copy">
+      <h2>See you under<br />the flowers</h2>
+      <p id="endLine"></p>
+      <button class="btn btn-dark" id="shareBtn" type="button">Share this invitation</button>
+      <p class="tagline" id="hashtag"></p>
+    </div>
+    <img class="end-art" src="assets/urli.webp" alt="A brass urli of floating jasmine and marigolds" loading="lazy" width="900" height="560" />
+    <p class="made">Invitation by <a href="https://our-moments.in/" target="_blank" rel="noopener">OurMoment</a></p>
+  </section>
+</main>
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Play music"><i></i><i></i><i></i><i></i></button>
+<script src="config.js?v=87f93196"></script>
+<script src="script.js?v=39464e4b"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ export default function FamilyMomentsPage() {
       <Navbar />
 
       <PersonalizedAddress
+        asH1
         occasion="family moments"
         example="mira-family-moments.com"
         title="A little life. A story to keep."
@@ -54,12 +55,6 @@ export default function FamilyMomentsPage() {
             >
               A sample family story
             </p>
-            <h2
-              className="font-[var(--font-cormorant)] text-3xl font-medium sm:text-4xl"
-              style={{ color: "var(--text-primary)" }}
-            >
-              Mira&apos;s little world, from hello to three.
-            </h2>
           </div>
           <div className="mx-auto max-w-[500px]">
             <DemoShowcase cards={MEMORY_DEMOS.familyMoments} columns={1} />

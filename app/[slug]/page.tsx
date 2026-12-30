@@ -7,6 +7,7 @@ import DemoShowcase from "@/components/DemoShowcase";
 import FeaturedDesign from "@/components/FeaturedDesign";
 import PersonalizedAddress from "@/components/PersonalizedAddress";
 import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE_URL, intentPages, getIntentPage } from "@/lib/seo";
 import { OG_IMAGE } from "@/lib/site";
 import { demosForSlug } from "@/lib/demos";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: page.description,
     keywords: page.keywords,
     alternates: { canonical: url },
+    ...(page.noindex && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       locale: "en_IN",
@@ -239,6 +241,7 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
                   </svg>
                   Call to personalise
                 </a>
+                <WhatsAppButton className="px-6 py-3.5 text-sm">WhatsApp us</WhatsAppButton>
                 <Link
                   href="/#collection"
                   className="inline-flex items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold"
@@ -350,7 +353,8 @@ export default async function IntentPage({ params }: { params: Promise<{ slug: s
           <h2 className="font-[var(--font-cormorant)] text-3xl">More ways to invite</h2>
           <ul className="mt-5 flex flex-wrap gap-2">
             {intentPages
-              .filter((p) => p.slug !== slug)
+              .filter((p) => p.slug !== slug && !p.noindex && p.group === page.group)
+              .slice(0, 10)
               .map((p) => (
                 <li key={p.slug}>
                   <Link

@@ -33,6 +33,8 @@ export type IntentPage = {
   keywords: string[];
   /** Long-form copy (2+ paragraphs) shown under the hero. */
   body?: string[];
+  /** Kept for visitors, but hidden from Google until the page has its own content. */
+  noindex?: boolean;
   /** Used to group links in the footer / hub sections. */
   group?: "city" | "community" | "format";
 };

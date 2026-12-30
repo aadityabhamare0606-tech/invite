@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 interface Props {
   eyebrow?: string;
@@ -66,6 +67,8 @@ export default function CtaBanner({
               </svg>
               {buttonLabel}
             </a>
+
+            <WhatsAppButton className="w-full px-8 py-3.5 text-sm sm:w-auto">WhatsApp us</WhatsAppButton>
 
             {secondaryHref && secondaryLabel && (
               <Link

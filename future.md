@@ -26,6 +26,33 @@ An animated love letter experience. Opens with a wax-sealed envelope. She taps t
 
 ---
 
+## 📝 To do: wedding guest features
+
+Added 26 December 2026. Related: section 7 (guest photos) and section 11 (thank-you pages).
+
+### Before the wedding
+
+- [ ] 1. **Pick your side**: guests join Ladkiwale or Ladkewale while doing RSVP
+- [ ] 2. **Couple quiz**: "Who said I love you first?" Points go to their side
+- [ ] 3. **Fun predictions**: who will cry first, and how late will the baraat be?
+
+### On the wedding day
+
+- [ ] 4. **Bride vs groom photo battle**: funny missions and a live score
+- [ ] 5. **Photo booth**: guests scan and get a photo strip in the wedding's design. Sell it inside a pack, because free online booths exist
+- [ ] 6. **Far-away booth**: a cousin in the US and Aaji in Pune appear in one strip
+- [ ] 7. **Joota chupai meter**: each side makes offers and guests vote. Only for fun, no real payment
+- [ ] 8. **Voice blessings**: guests leave a voice message for the couple
+- [ ] 9. **Two-second film**: guests' tiny clips become one film
+
+### After the wedding
+
+- [ ] 10. **Wedding newspaper**: "Baraat arrives 2 hours late, DJ blamed"
+- [ ] 11. **Awards card**: best dancer, most photos, winning side
+- [ ] 12. **Time capsule**: guests write messages that open on the first anniversary
+
+---
+
 ## Brand direction
 
 Our Moments should not stay only a wedding invitation company.

@@ -95,6 +95,7 @@ export default function ProposalsPage() {
       <Navbar />
 
       <PersonalizedAddress
+        asH1
         occasion="proposal"
         example="our-yes-moment.com"
         title="Make the big question a moment of its own."

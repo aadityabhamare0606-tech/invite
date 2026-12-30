@@ -4,6 +4,7 @@ import { memo } from "react";
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import WeddingCollection from "@/components/WeddingCollection";
+import MemoryLibrary from "@/components/MemoryLibrary";
 import HomeSeoCopy from "@/components/HomeSeoCopy";
 import { SITE_URL } from "@/lib/seo";
 
@@ -123,6 +124,9 @@ export default function Home() {
       <StableTrust />
 
       <HomeSeoCopy />
+
+      {/* Turn wedding moments into a shareable memory library — a key reason to buy. */}
+      <MemoryLibrary />
 
       <StableFAQ />
 

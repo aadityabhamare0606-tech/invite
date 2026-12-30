@@ -27,6 +27,12 @@ export default function HomeSeoCopy() {
             <Link href="/whatsapp-wedding-invitation" className="font-semibold text-[var(--primary)]">how WhatsApp invitations work</Link>, or read our{" "}
             <Link href="/guides" className="font-semibold text-[var(--primary)]">wedding invitation guides</Link>.
           </p>
+
+          <p className="mt-4">
+            Your wedding is one day — the invitation is what makes it memorable for your guests and for you as a
+            couple. Every design is built to look beautiful on a phone, so it travels easily on WhatsApp and looks
+            great shared on Instagram. One link, every function, and a memory that lasts.
+          </p>
         </div>
       </div>
     </section>

@@ -37,6 +37,8 @@ export type DemoCardData = {
   previewBg?: string;
   previewAccent?: string;
   hidePrice?: boolean;
+  /** Opens the full website in a new tab instead of the phone preview. */
+  fullSite?: boolean;
   category: DemoCategory;
   tags: string[];
 };
@@ -77,7 +79,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "Best Seller",
     badgeStyle: "bestseller",
     type: "Premium",
-    title: "The Wedding Note",
+    title: "Sealed with Love",
     description: "A wax-seal envelope opener, scratch-to-reveal date, story timeline, illustrated route map and soft background music.",
     price: "₹1,299",
     demoSrc: "/demos/wedding-note/index.html",
@@ -100,7 +102,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "NEW",
     badgeStyle: "new",
     type: "Destination",
-    title: "Shubh Aarambh",
+    title: "Sunset Mandap",
     description:
       "A palace-arch video opener, Ganesha blessing, pull-to-reveal date, photo gallery and flip-calendar celebrations.",
     price: "₹1,299",
@@ -122,7 +124,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "NEW",
     badgeStyle: "new",
     type: "Premium",
-    title: "Shubh Patrika",
+    title: "The Golden Doors",
     description:
       "A floral temple-door reveal, scratch-to-reveal date, six couple photos, five Udaipur celebrations, and a location map.",
     price: "₹1,299",
@@ -145,7 +147,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "Best for Corporate Weddings",
     badgeStyle: "premium",
     type: "Illustrated",
-    title: "Rajwada Royale",
+    title: "Gulabi Khat",
     description: "Royal purple and gold — Marathi heritage, 3D flip cards.",
     price: "₹1,199",
     demoSrc: "/demos/rajwada-royale/index.html",
@@ -166,7 +168,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "Premium Design",
     badgeStyle: "premium",
     type: "Premium",
-    title: "Moonlit Palace",
+    title: "Chandni Mahal",
     description: "Ganesh-seal opening, a moonlit scroll journey, five celebrations.",
     price: "₹1,199",
     demoSrc: "/demos/moonlit-palace/index.html",
@@ -187,7 +189,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "Popular",
     badgeStyle: "popular",
     type: "Classic",
-    title: "Lantern Dreams",
+    title: "Roshni Nights",
     description: "Floating lanterns, animated name reveal, live countdown.",
     price: "₹1,199",
     demoSrc: "/demos/lantern-dreams/index.html",
@@ -202,7 +204,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badge: "NEW",
     badgeStyle: "new",
     type: "Destination",
-    title: "Mountain Sunrise",
+    title: "First Light",
     description: "Scroll midnight to sunrise. Three events, three skies.",
     price: "₹1,299",
     demoSrc: "/demos/demo-15-mountain/index.html",
@@ -225,7 +227,7 @@ export const WEDDING_DEMOS: DemoCardData[] = [
     badges: ["Best for Mobile Sharing", "Best for Corporate Weddings"],
     badgeStyle: "premium",
     type: "Premium",
-    title: "Divine Wedding",
+    title: "Forever in Bloom",
     description:
       "A Ganesha blessing, a cinematic invitation opening, a scratch-to-reveal date and six wedding celebrations.",
     price: "₹1,299",
@@ -533,3 +535,39 @@ export function demosForSlug(slug: string): DemoCardData[] {
   }
   return pick("demo-1", "wedding-invite-7");
 }
+
+/** Ladkiwale vs Ladkewale challenge demos, shown on /photo-booth. */
+export const PHOTO_BOOTH_DEMOS: DemoCardData[] = [
+  {
+    id: "shaadi-dangal",
+    badge: "Guest photo game",
+    badgeStyle: "bestseller",
+    type: "Photo Booth",
+    title: "Shaadi Dangal",
+    description: "Ivory and gold. Bride’s side and groom’s side, photo against photo, with a live score.",
+    price: "₹1,899",
+    priceUnit: "/ wedding",
+    demoSrc: "/demos/shaadi-dangal/index.html",
+    fullSite: true,
+    previewImg: "/assets/demos/shaadi-dangal.webp?v=3",
+    previewBg: "#fbf6ee",
+    category: "Wedding",
+    tags: ["Interactive"],
+  },
+  {
+    id: "rassi-khench",
+    badge: "Guest photo game",
+    badgeStyle: "bestseller",
+    type: "Photo Booth",
+    title: "Rassi Khench",
+    description: "Soft rose. Every photo pulls the rope towards your side of the family.",
+    price: "₹1,899",
+    priceUnit: "/ wedding",
+    demoSrc: "/demos/rassi-khench/index.html",
+    fullSite: true,
+    previewImg: "/assets/demos/rassi-khench.webp?v=3",
+    previewBg: "#fff8f6",
+    category: "Wedding",
+    tags: ["Interactive"],
+  },
+];

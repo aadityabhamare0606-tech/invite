@@ -1,6 +1,7 @@
 ﻿"use client";
 import { useState } from "react";
-import { PHONE_TEL } from "@/lib/contact";
+import { PHONE_TEL, WHATSAPP_ENABLED } from "@/lib/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileDemoViewer, { prefetchDemo } from "./MobileDemoViewer";
 import type { DemoCardData } from "@/lib/demos";
 
@@ -111,13 +112,14 @@ export default function DemoCard({ card }: DemoCardProps) {
         rel="noopener noreferrer"
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          if (card.fullSite) return;
           e.preventDefault();
           setViewing(true);
         }}
         onPointerEnter={prefetch}
         onTouchStart={prefetch}
         className="relative block h-[250px] overflow-hidden sm:h-[270px]"
-        aria-label={`Open the ${card.title} live design in mobile view`}
+        aria-label={`Open the ${card.title} live design${card.fullSite ? "" : " in mobile view"}`}
       >
         {previewContent}
       </a>
@@ -147,20 +149,34 @@ export default function DemoCard({ card }: DemoCardProps) {
           </div>
         )}
 
-        {/* Primary CTA */}
+        {/* Primary CTAs — chat or call */}
+        <div className="flex gap-2">
+        <WhatsAppButton design={card.title} occasion="wedding" className="min-w-0 flex-1 px-2 py-2.5 text-[13px]" iconClassName="h-3.5 w-3.5" />
         <a
           href={PHONE_TEL}
           aria-label={`Call to personalise — ${card.title}`}
-          className="flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-[13px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
+          className="flex min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-2 py-2.5 text-[13px] font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
           style={{ background: "var(--gradient-rose)", boxShadow: "0 4px 14px rgba(194,24,91,0.28)" }}
         >
           <svg className="h-3.5 w-3.5 fill-white" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
           </svg>
-          Call to personalise
+          {WHATSAPP_ENABLED ? "Call" : "Call to personalise"}
         </a>
+        </div>
 
         {/* Opens the design on a phone screen on top of this page */}
+        {card.fullSite ? (
+          <a
+            href={demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 inline-flex w-full items-center justify-center gap-1.5 rounded-full border py-2.5 text-[12.5px] font-semibold transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+            style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)", background: "#fff" }}
+          >
+            Open the full website
+          </a>
+        ) : (
         <button
           type="button"
           onClick={() => setViewing(true)}
@@ -172,6 +188,7 @@ export default function DemoCard({ card }: DemoCardProps) {
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" /><path d="M11 18h2" strokeLinecap="round" /></svg>
           Live design
         </button>
+        )}
       </div>
 
       {viewing && (

@@ -26,7 +26,7 @@ export default function WeddingMemoriesPage() {
             Wedding Memories
           </div>
           <h1 className="mt-6 text-balance font-semibold tracking-tight" style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(48px, 8vw, 86px)", lineHeight: 1.08, color: "var(--text-primary)" }}>
-            Your wedding happens once.
+            Every laugh, every dance, every detail — one beautiful link your whole family will love. From ₹1,299.
           </h1>
           <p className="mt-5 mx-auto max-w-3xl text-balance text-lg sm:text-xl" style={{ color: "var(--text-mid)", lineHeight: 1.95 }}>
             The memories keep growing — collect photos, wishes &amp; voice notes from your guests.
